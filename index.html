@@ -28,11 +28,11 @@ header small{font-size:12px;font-weight:500;margin-left:8px;letter-spacing:0}
 nav{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:600}nav a{text-decoration:none;padding:10px 0}nav a{border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--heri)}@media(hover:hover) and (min-width:861px){nav a:hover{border-color:var(--heri)}}
 .tel{font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
 /* hero */
-.hero{height:150vh;height:150svh;position:relative}
+.hero{height:100vh;height:100svh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#5fa6df 0%,#93c6ec 34%,#cfe7f7 62%,#eef7fc 82%)}
 .stage h1{position:absolute;left:0;right:0;top:14svh;text-align:center;font-size:13.6vw;line-height:1;font-weight:800;letter-spacing:-.065em;white-space:nowrap}
 .sky{position:absolute;left:0;right:0;top:calc(14svh + 14.5vw);text-align:center;font-size:clamp(17px,1.7vw,27px);font-weight:600;padding:0 20px}
-.stage h1,.sky{opacity:var(--o,1)}.tw{position:absolute;left:50%;bottom:96px;width:max(108vw,136svh);transform:translate(-47.3%,var(--y,37%));will-change:transform}
+.tw{position:absolute;left:0;bottom:96px;width:100vw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0%),#000 calc(100% - var(--fr,0%)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0%),#000 calc(100% - var(--fr,0%)),transparent)}.stage.side h1,.stage.side .sky{left:var(--pad);right:auto;text-align:left;padding:0}
 .tw img{width:100%}
 .offer{position:absolute;left:0;right:0;bottom:0;padding:22px var(--pad) 26px;background:#fff;display:flex;align-items:center;gap:32px;justify-content:space-between}
 .offer p{font-size:clamp(20px,2.1vw,34px);font-weight:700;line-height:1.3;letter-spacing:-.035em}.offer br{display:none}.offer p{word-spacing:.02em}
@@ -88,14 +88,14 @@ footer{background:var(--deep);color:#fff;padding:60px var(--pad) 110px}footer p+
 .dock{display:none}
 @media(max-width:860px){
 header small{font-size:11px;margin-left:6px}header{flex-wrap:wrap;height:auto;gap:0 16px;padding:0 20px}header b{line-height:54px}header .tel{margin-left:auto}nav{order:3;width:100%;margin:0 -20px;width:calc(100% + 40px);padding:0 20px;gap:22px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}nav a{padding:7px 0}.hero{height:100vh;height:100svh}html{scroll-padding-top:96px}
-.tw{width:112svh;transform:translate(-47.3%,var(--y,30%))}.stage h1{font-size:15.2vw;top:max(15svh,122px)}.sky{top:calc(max(15svh,122px) + 18vw)}
+.stage h1{font-size:15.2vw;top:max(15svh,122px)}.sky{top:calc(max(15svh,122px) + 18vw)}
 .offer{display:block;padding:16px 20px 92px}.offer br{display:inline}.offer .btn{display:none}.cg{bottom:66px;right:auto;left:20px}.tw{bottom:154px}
 .two,.loc,.plan,.unit,.visit{grid-template-columns:1fr}.spec{grid-template-columns:1fr 1fr}.pays{grid-template-columns:1fr}.rooms{grid-template-columns:1fr}
 .aer img,.cloud>img{height:88vw}.reel img{height:44vw}.find{grid-template-columns:38px 1fr}
 .dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:30;padding-bottom:env(safe-area-inset-bottom);background:var(--deep)}.dock a{color:#fff;text-align:center;padding:18px 0;font-weight:700;text-decoration:none}.dock a+a{background:#fff;color:var(--deep);border-top:1px solid var(--deep)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{height:100svh}.fl i{transition:none}}
-</style></head><body>
+@media(max-width:380px){.sky{font-size:15px}}</style></head><body>
 <header id="top"><b><a href="#home">연제갤러리자이</a><small>분양상담 페이지</small></b>
 <nav aria-label="주 메뉴"><a href="#biz">사업안내</a><a href="#loc">입지환경</a><a href="#site">단지안내</a><a href="#club">커뮤니티</a><a href="#unit">세대안내</a><a href="#visit">방문예약</a></nav><a class="tel" href="tel:16884018">1688-4018</a></header>
 <main>
@@ -135,9 +135,13 @@ const PLANS={"B": "photo-23-6d7537.webp", "C": "photo-24-c3fa06.webp", "D": "pho
 const U={A:["84.9587","114.0039",103,"1,790만원"],B:["84.9052","112.6844",106,"2,110만원"],C:["84.8780","113.4921",37,"2,030만원"],D:["84.7933","113.2030",213,"2,170만원"]};
 const $=s=>document.querySelector(s),T=["A","B","C","D"];
 const links=[...document.querySelectorAll("nav a")],secs=links.map(a=>$(a.hash));let now="";const hero=$(".hero"),tw=$(".tw"),still=matchMedia("(prefers-reduced-motion:reduce)");
-const h1=$(".stage h1"),sky=$(".sky");let y0=40,y1=0;
-function fit(){const H=tw.offsetWidth*570/1100,B=$(".offer").offsetTop,y=sky.offsetTop+sky.offsetHeight+18;y0=Math.max(0,(y-(B-H)-H*50/570)/H*100);y1=Math.max(0,Math.min(y0,(84-(B-H)-H*50/570)/H*100));sc()}
-function sc(){$("header").classList.toggle("on",scrollY>Math.max(8,hero.offsetHeight-innerHeight));const d=hero.offsetHeight-innerHeight,p=still.matches||d<=0?0:Math.min(1,Math.max(0,scrollY/d)),q=Math.max(0,(p-.34)/.66);$(".stage").style.setProperty("--o",Math.max(0,1-p*3));tw.style.setProperty("--y",(y0+(y1-y0)*q).toFixed(2)+"%");let c="";secs.forEach(x=>{if(x.getBoundingClientRect().top<140)c=x.id});if(c!==now){now=c;links.forEach(a=>{const on=a.hash=="#"+c;on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");if(on&&innerWidth<861)$("nav").scrollTo({left:a.offsetLeft-20,behavior:"smooth"})})}}
+const h1=$(".stage h1"),sky=$(".sky"),st=$(".stage");
+function fit(){const vw=st.clientWidth,B=$(".offer").offsetTop,hb=$("header").offsetHeight,pad=parseFloat(getComputedStyle($(".offer")).paddingLeft),set=(W,x)=>{tw.style.width=W+"px";tw.style.left=x+"px";tw.style.bottom=st.clientHeight-B+"px";tw.style.setProperty("--fl",x>0?"29%":"0%");tw.style.setProperty("--fr",x+W<vw-1?"27%":"0%")};
+let H=(B-hb-14)*570/520,W=H*1100/570,x=vw-W,room=x+W*337/1100-pad-vw*.03;const side=vw>860&&room>vw*.33;st.classList.toggle("side",side);
+if(side){const f=Math.min(room/6.05,B*.2);h1.style.fontSize=f+"px";const t=hb+(B-hb)*.5-f*.95;h1.style.top=t+"px";sky.style.top=t+f*1.28+"px"}
+else{const f=vw>860?Math.min(vw*.1,B*.17):vw*.152,t=hb+(vw>860?18:Math.max(14,B*.03));h1.style.fontSize=f+"px";h1.style.top=t+"px";sky.style.top=t+f*1.16+"px";const y=sky.offsetTop+sky.offsetHeight+14;W=Math.min((B-y)*1100/520,vw*2.75);x=vw/2-W*.473;if(x<0&&x+W<vw)x=Math.max(x,vw-W)}
+set(W,x);sc()}
+function sc(){$("header").classList.toggle("on",scrollY>Math.max(8,hero.offsetHeight-innerHeight));let c="";secs.forEach(x=>{if(x.getBoundingClientRect().top<140)c=x.id});if(c!==now){now=c;links.forEach(a=>{const on=a.hash=="#"+c;on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");if(on&&innerWidth<861)$("nav").scrollTo({left:a.offsetLeft-20,behavior:"smooth"})})}}
 addEventListener("scroll",()=>requestAnimationFrame(sc),{passive:true});addEventListener("resize",fit);addEventListener("load",fit);document.fonts?.ready.then(fit);fit();
 T.forEach((t,i)=>{const b=document.createElement("button");b.textContent="84"+t;b.id="t"+t;b.setAttribute("role","tab");b.setAttribute("aria-controls","up");b.onclick=()=>unit(t);b.onkeydown=e=>{const d=e.key=="ArrowRight"?1:e.key=="ArrowLeft"?3:0;if(d){const n=T[(i+d)%4];unit(n);$("#t"+n).focus()}};$(".tabs").append(b)});
 function unit(t){T.forEach(x=>{const b=$("#t"+x);b.setAttribute("aria-selected",x==t);b.tabIndex=x==t?0:-1});$("#up").setAttribute("aria-labelledby","t"+t);$("#ui").src=PLANS[t];$("#ui").alt="84"+t+" 타입 확장 기본형 평면도";$("#uh").textContent="84"+t+" 타입";const u=U[t];$("#uk").innerHTML=[["전용면적",u[0]+"㎡"],["공급면적",u[1]+"㎡"],["일반분양",u[2]+"세대"],["발코니 확장비",u[3]]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}
